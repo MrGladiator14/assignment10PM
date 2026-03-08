@@ -1,0 +1,23 @@
+bryson@bryson-Nitro-15:~/dev/week-2/day-10/assignment10PM$ cd /home/bryson/dev/week-2/day-10/assignment10PM/partD && python test_improved.py
+=== Test 1: All options enabled ===
+Text: Hello world! This is a great day. I love programming.
+Result: {'word_count': {'count': 10}, 'sentence_count': {'count': 3}, 'longest_word': {'word': 'programming', 'length': 11}, 'sentiment': {'sentiment': 'positive', 'positive_words': 2, 'negative_words': 0, 'total_words_analyzed': 10}}
+
+=== Test 2: Selective analysis ===
+Word count only: {'word_count': {'count': 10}, 'sentence_count': {'count': 3}, 'longest_word': {'word': 'programming', 'length': 11}}
+
+=== Test 3: Empty text ===
+Empty text result: {'word_count': {'count': 0}, 'sentence_count': {'count': 0}, 'longest_word': {'word': '', 'length': 0}, 'sentiment': {'sentiment': 'neutral', 'positive_words': 0, 'negative_words': 0, 'total_words_analyzed': 0}}
+
+=== Test 4: Negative sentiment ===
+Negative text: This is terrible and awful. I hate this horrible experience.
+Sentiment result: {'word_count': {'count': 10}, 'sentence_count': {'count': 2}, 'longest_word': {'word': 'experience', 'length': 10}, 'sentiment': {'sentiment': 'negative', 'positive_words': 0, 'negative_words': 4, 'total_words_analyzed': 10}}
+
+=== Test 5: Default options ===
+Default options: {'word_count': {'count': 3}, 'sentence_count': {'count': 1}, 'longest_word': {'word': 'sentence', 'length': 8}, 'sentiment': {'sentiment': 'neutral', 'positive_words': 0, 'negative_words': 0, 'total_words_analyzed': 3}}
+
+=== Test 6: Type validation ===
+Correctly raised TypeError: Expected str for text, got int
+
+=== Test 7: Complex text ===
+Complex text analysis: {'word_count': {'count': 26}, 'sentence_count': {'count': 4}, 'longest_word': {'word': 'excellent', 'length': 9}, 'sentiment': {'sentiment': 'neutral', 'positive_words': 3, 'negative_words': 3, 'total_words_analyzed': 26}}

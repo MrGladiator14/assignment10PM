@@ -1,0 +1,27 @@
+bryson@bryson-Nitro-15:~/dev/week-2/day-10/assignment10PM/partB$ python decorators.py 
+=== Testing Decorators ===
+
+1. Testing @timer decorator:
+slow_function execution time: 0.5000920295715332s
+Result: Slept for 0.5 seconds
+
+2. Testing @logger decorator:
+Calling add_numbers with args: (5, 7), kwargs: {}
+add_numbers returned: 12
+Result: 12
+
+3. Testing @retry decorator:
+Result: Success!
+
+4. Testing multiple decorators (@timer and @logger):
+Calling complex_calculation with args: (4, 5, 'multiply'), kwargs: {}
+complex_calculation returned: 20
+complex_calculation execution time: 1.5974044799804688e-05s
+Result: 20
+
+5. Testing @retry and @timer together:
+sometimes_fails_calculation execution time: 1.1920928955078125e-06s
+Result: 50.0
+
+6. Testing retry scenario (division by zero):
+Failed as expected: Cannot divide by zero

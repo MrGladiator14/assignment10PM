@@ -1,0 +1,11 @@
+Create a PEP 8 compliant Python module featuring a function analyze_text(text: str, *args, **options).
+
+The function must:
+
+Use type hints and Google-style docstrings.
+
+Accept **options for: count_words, count_sentences, find_longest_word, and sentiment_simple (defaulting to True if not specified).
+
+Implement logic for each enabled analysis.
+
+Return a dictionary containing the results of the requested analyses.

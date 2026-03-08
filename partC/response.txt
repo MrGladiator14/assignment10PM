@@ -1,0 +1,63 @@
+Q1: The LEGB Rule
+The LEGB rule is the order in which Python searches for variable names:
+
+Local: Inside the current function.
+
+Enclosing: Inside any nested "parent" functions.
+
+Global: At the top level of the module/script.
+
+Built-in: Reserved keywords (e.g., len, range).
+
+Scope Diagram
+[ Built-in (sum, len, etc.)        ]
+  [ Global (module-level vars)    ]
+    [ Enclosing (outer function) ]
+      [ Local (inner function)  ]
+Key Concepts
+Shadowing: If a name exists in both local and global scope, Python uses the Local one first. The global variable remains unchanged but becomes "shadowed" (inaccessible) within that function unless accessed via globals().
+
+The global Keyword: It tells Python that a variable inside a function refers to the global scope, allowing you to modify it.
+
+The "Code Smell": It makes functions unpredictable (impure). When a function changes global state, it becomes harder to test, debug, and reuse because it depends on things outside itself.
+
+The Alternative: Pass the variable as an argument and return the updated value.
+
+Q2: Memoization Implementation
+def memoize(func):
+    cache = {}
+    def wrapper(*args):
+        # Convert args to tuple so they can be used as a dict key
+        if args not in cache:
+            cache[args] = func(*args)
+        return cache[args]
+    return wrapper
+
+@memoize
+def fibonacci(n):
+    if n <= 1: return n
+    return fibonacci(n-1) + fibonacci(n-2)
+
+print(fibonacci(50)) # Returns 12586269025 instantly
+Q3: Debug & Analyze
+The Issues
+Mutable Default: cart=[] is only evaluated once at definition. Subsequent calls share the same list object.
+
+Scope Bug: total = total + ... raises an UnboundLocalError. Python sees the assignment and treats total as a local variable, but then tries to read it before it's defined locally.
+
+The Fix
+total = 0
+
+def add_to_cart(item, cart=None):
+    global total                # Fix Bug 2: Declare global access
+    if cart is None:            # Fix Bug 1: Use None as default
+        cart = []
+        
+    cart.append(item)
+    total = total + len(cart)
+    return cart
+
+print(add_to_cart('apple'))     # ['apple']
+print(add_to_cart('banana'))    # ['banana'] (Correctly starts fresh)
+What the original code printed for 'banana': ['apple', 'banana'].
+Why it was wrong: Because the cart list persisted from the first call, accumulating items instead of starting empty.
