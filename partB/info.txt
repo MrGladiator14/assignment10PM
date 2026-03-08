@@ -1,0 +1,26 @@
+## Decorator
+A decorator is a design pattern that allows you to modify or extend the behavior of a function or class without permanently changing its source code.
+def loudly(func):
+    def wrapper(*args, **kwargs):
+        print("I'M ABOUT TO RUN A FUNCTION!")
+        return func(*args, **kwargs)
+    return wrapper
+
+@loudly
+def greet(name):
+    print(f"Hello, {name}")
+
+greet("Alex") 
+# Output: 
+# I'M ABOUT TO RUN A FUNCTION!
+# Hello, Alex
+
+## Closure
+A closure occurs when a nested function "remembers" the variables from its parent function’s scope, even after the parent has finished executing
+def power_factory(exponent):
+    def action(base):
+        return base ** exponent  # 'exponent' is remembered here
+    return action
+
+square = power_factory(2)
+print(square(5))  # Output: 25

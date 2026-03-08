@@ -1,0 +1,50 @@
+bryson@bryson-Nitro-15:~/dev/week-2/day-10/assignment10PM/partA$ python demo.py
+Student Analytics Demo
+==================================================
+
+1. Creating Students:
+  Created: Alice Johnson (R001)
+  Created: Bob Smith (R002)
+  Created: Charlie Brown (R003)
+  Created: Diana Prince (R004)
+  Created: Eva Green (R005)
+
+2. GPA Calculations:
+  Alice Johnson: GPA = 9.17
+  Bob Smith: GPA = 8.17
+  Charlie Brown: GPA = 6.77
+  Diana Prince: GPA = 9.1
+  Eva Green: GPA = 9.03
+
+3. Top Performers:
+  Top 3 in Math:
+    1. Alice Johnson: 95
+    2. Eva Green: 92
+    3. Diana Prince: 88
+  Top 3 Overall:
+    1. Alice Johnson: 91.67
+    2. Diana Prince: 91.00
+    3. Eva Green: 90.33
+
+4. Student Reports:
+  Alice's Detailed Report:
+    Student Report: Alice Johnson (R001)
+    Subject-wise Marks:
+      math: 95
+      science: 92
+      english: 88
+    Average: 91.67
+    Grade: A
+
+5. Student Classification:
+  Grade A: 3 student(s)
+    - Alice Johnson: 91.67
+    - Diana Prince: 91.00
+    - Eva Green: 90.33
+  Grade B: 1 student(s)
+    - Bob Smith: 81.67
+  Grade D: 1 student(s)
+    - Charlie Brown: 67.67
+
+==================================================
+Demo completed successfully!
